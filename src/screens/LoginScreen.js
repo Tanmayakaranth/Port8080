@@ -1,25 +1,22 @@
-//complete login
-
 import React, { useState } from "react";
-import { View, StyleSheet, KeyboardAvoidingView, Alert } from "react-native";
+import { View, StyleSheet, KeyboardAvoidingView, Alert, ScrollView } from "react-native";
 import { TextInput, Button, Text } from "react-native-paper";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import axios from "axios";
 import { LinearGradient } from 'expo-linear-gradient';
 import { Image } from 'react-native';
 
-const CenteredImage = ({source}) => {
+const CenteredImage = () => {
   return (
     <View style={styles.imageContainer}>
       <Image
-        source={require('../../assets/logo.png')} // Replace with your image path
+         source={require('../../assets/logo.png')} // Replace with your image path
         style={styles.image}
         resizeMode="contain"
       />
     </View>
   );
 };
-
 
 export default function LoginScreen({ navigation }) {
   const [email, setEmail] = useState("");
@@ -45,37 +42,38 @@ export default function LoginScreen({ navigation }) {
 
   return (
     <KeyboardAvoidingView behavior="padding" style={styles.container}>
-      <View style={styles.circleContainer}>
-        <LinearGradient
-          colors={['#603f8b', '#a16ae8']}
-          style={styles.circle}
-          start={{ x: 0, y: 1 }}
-          end={{ x: 0, y: 0 }}
-        />
-      </View>
+      <ScrollView contentContainerStyle={styles.scrollContainer}>
+        <View style={styles.circleContainer}>
+          <LinearGradient
+            colors={['#603f8b', '#a16ae8']}
+            style={styles.circle}
+            start={{ x: 0, y: 1 }}
+            end={{ x: 0, y: 0 }}
+          />
+        </View>
 
-      <CenteredImage />
-      <Text style={styles.title}>Login</Text>
-      <TextInput label="Email" value={email} onChangeText={setEmail} mode="outlined" style={styles.input} />
-      <TextInput label="Password" value={password} onChangeText={setPassword} mode="outlined" secureTextEntry style={styles.input} />
-      <Button mode="contained" onPress={handleLogin} style={styles.button}>Login</Button>
-      <Text style={styles.signupText}>
-        New user?{' '}
-        <Text style={styles.signupLink} onPress={() => navigation.navigate('Signup')}>
-          Sign Up
+        <CenteredImage />
+        <Text style={styles.title}>Login</Text>
+        <TextInput label="Email" value={email} onChangeText={setEmail} mode="outlined" style={styles.input} />
+        <TextInput label="Password" value={password} onChangeText={setPassword} mode="outlined" secureTextEntry style={styles.input} />
+        <Button mode="contained" onPress={handleLogin} style={styles.button}>Login</Button>
+        <Text style={styles.signupText}>
+          New user?{' '}
+          <Text style={styles.signupLink} onPress={() => navigation.navigate('Signup')}>
+            Sign Up
+          </Text>
         </Text>
-      </Text>
+      </ScrollView>
     </KeyboardAvoidingView>
   );
 }
 
-
-
 const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: "center", paddingHorizontal: 20, backgroundColor: "#f8f9fa" },
+  container: { flex: 1, backgroundColor: "#f8f9fa" },
+  scrollContainer: { flexGrow: 1, justifyContent: "flex-start", paddingHorizontal: 20, paddingBottom: 20 },
   circleContainer: {
     position: 'absolute',
-    top: 1,
+    top: 0, // Start from the top
     left: -30,
     right: 160,
     height: 205,
@@ -89,7 +87,7 @@ const styles = StyleSheet.create({
   imageContainer: {
     alignItems: 'center',
     marginBottom: 20,
-    marginTop: 70, // Adjust as needed
+    marginTop: 150, // Adjusted to provide space below the bubble
   },
   title: { fontSize: 28, fontWeight: "bold", marginBottom: 20, alignSelf: "center", fontFamily: 'sans-serif', },
   input: { marginBottom: 10 },
